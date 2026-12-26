@@ -237,7 +237,7 @@ $('g').addEventListener('submit',async ev=>{
  catch{$('e-mas').textContent="That didn't go through. Try again, or email your photos to hello@rgvsuccessproject.com."}
  b.disabled=false;b.textContent='Add this to my preview';
 });
-const muestraMas=()=>{pinta();$('pide').hidden=true;$('listo').hidden=false;document.querySelector('main').classList.add('amplia')};
+const muestraMas=()=>{pinta();$('pide').hidden=true;$('listo').hidden=false;document.querySelectorAll('.wrap').forEach(e=>e.classList.add('amplia'))};
 if(q.get('m')===ID){let h=[];try{h=decodeURIComponent(location.hash.slice(1)).split('|')}catch{}$('negocio').value=(h[0]||'').slice(0,60);$('ciudad').value=(h[1]||'').slice(0,40);fijo=TIPOS.some(x=>x[0]===h[2])?h[2]:'';$('lt').hidden=$('ll').hidden=$('prueba').hidden=true;$('mas').style.cssText='margin-top:26px;border:0;padding:0';$('ml').textContent='Your preview is coming either way. Want a better one? Tell us a little more, and skip anything you like.';muestraMas()}
 pinta();
 const reglas={negocio:v=>v?'':'Type your business name.',vende:v=>v?'':'Tell us what you sell, in one sentence.',nombre:v=>v?'':'Type your first name.',
