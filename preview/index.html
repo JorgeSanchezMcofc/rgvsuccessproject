@@ -8,7 +8,7 @@
 <meta property="og:title" content="See your website before you pay for it">
 <meta property="og:description" content="Answer 3 quick questions and see a free preview of your business website.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFD000'/%3E%3Cpath d='M0 32L32 0v10L10 32z' fill='%23000'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Gloock&display=swap">
 <meta name="robots" content="noindex">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5PVTMJ2XBE"></script>
 <script>
@@ -54,11 +54,16 @@ button:hover{color:#fff}button:disabled{opacity:.6;cursor:wait}
 .web .barra{background:#000;color:#fff;font-size:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;white-space:nowrap;overflow:hidden}
 .web .barra i{color:var(--sun);font-style:normal;letter-spacing:3px}
 .web .barra span{overflow:hidden;text-overflow:ellipsis}
-.toldo{display:grid;grid-template-columns:repeat(8,1fr);padding-inline:12px}
-.toldo i{height:34px;border-radius:0 0 17px 17px;background:#000}.toldo i:nth-child(odd){background:var(--sun)}
-.web .n{text-align:center;padding:24px 14px 4px;font-size:clamp(34px,9.6vw,60px);line-height:.95;font-weight:900;font-stretch:75%;overflow-wrap:anywhere}
-.web .c{text-align:center;padding-inline:14px;font-size:17px}
-.web .bt{display:table;margin:18px auto 24px;background:var(--sun);border:2px solid #000;font-weight:800;padding:10px 20px}
+.web .foto{position:relative;background:#0b0705;aspect-ratio:5/6;overflow:hidden}
+.web .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;animation:llega .5s both}
+@keyframes llega{from{opacity:0}}
+.web .tx{position:absolute;inset:auto 0 0;padding:84px 20px 24px;color:#fff0d8;background:linear-gradient(#0b070500,#0b0705ad 32%,#0b0705f0 72%)}
+.web .n{font:400 clamp(44px,13vw,104px)/.94 Gloock,Georgia,serif;letter-spacing:-.025em;overflow-wrap:anywhere;text-wrap:balance}
+.web .n.m{font-size:clamp(38px,11vw,78px)}.web .n.l{font-size:clamp(30px,8.4vw,58px);line-height:1}
+.web .n.r{font-family:Archivo,Arial,sans-serif;font-weight:900;font-stretch:68%;letter-spacing:-.01em}
+.web .c{font-size:17px;margin-top:10px}
+.web .bt{display:table;margin-top:16px;background:var(--sun);color:#000;font-weight:800;padding:12px 20px}
+@media(min-width:560px){.web .foto{aspect-ratio:15/11}.web .foto img{object-position:50% 80%}.web .foto img[src*=otro]{object-position:50% 26%}.web .foto img[src*=belleza]{object-position:50% 30%}.web .tx{padding:110px 32px 32px}}
 .web .f{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid #000;font-weight:700;font-size:15px;text-align:center}
 .web .f span{padding:12px 4px}.web .f span+span{border-left:3px solid #000}
 .pie{font-size:14px;color:var(--mute);margin-top:8px}
@@ -71,7 +76,7 @@ button:hover{color:#fff}button:disabled{opacity:.6;cursor:wait}
 <fieldset><legend><b>1</b>What's your business called?</legend>
 <div class="par"><div><label for="negocio">Business name</label><input id="negocio" name="negocio" maxlength="60" autocomplete="organization" aria-describedby="e-negocio"><div class="e" id="e-negocio" aria-live="polite"></div></div>
 <div><label for="ciudad">City</label><input id="ciudad" name="ciudad" maxlength="40" autocomplete="address-level2" placeholder="Mission"></div></div>
-<div><div class="web" aria-hidden="true"><div class="barra"><i>●●●</i><span data-n>Your business</span></div><div class="toldo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="n" data-n>Your business</div><div class="c">Now open in <span data-c>the Valley</span></div><div class="bt">Call or message us</div><div class="f"><span>What we sell</span><span>Hours</span><span>Find us</span></div></div><p class="pie">A quick sketch. Your real preview is designed for your business.</p></div>
+<div><div class="web" aria-hidden="true"><div class="barra"><i>●●●</i><span data-n>Your business</span></div><div class="foto"><img data-f src="fotos/otro.jpg" width="900" height="990" alt=""><div class="tx"><div class="n" data-n data-g>Your business</div><div class="c">Now open in <span data-c>the Valley</span></div><div class="bt">Call or message us</div></div></div><div class="f"><span>What we sell</span><span>Hours</span><span>Find us</span></div></div><p class="pie">A quick sketch with a sample photo. Your real preview is designed for your business, with your photos if you send them.</p></div>
 </fieldset>
 <fieldset><legend><b>2</b>What do you sell?</legend>
 <div><label for="vende">One sentence is plenty</label><input id="vende" name="vende" maxlength="200" placeholder="Pan dulce and cakes for families" aria-describedby="e-vende"><div class="e" id="e-vende" aria-live="polite"></div></div></fieldset>
@@ -90,7 +95,7 @@ button:hover{color:#fff}button:disabled{opacity:.6;cursor:wait}
 <div id="listo" hidden tabindex="-1">
 <h1>Check your inbox, <span data-p></span>.</h1>
 <p class="lead">Your first sketch is on its way to <b data-e></b>. If you don't see it in a few minutes, look in spam. Your real preview is ready in 2 to 3 business days.</p>
-<div class="web" aria-hidden="true"><div class="barra"><i>●●●</i><span data-n></span></div><div class="toldo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="n" data-n></div><div class="c">Now open in <span data-c></span></div><div class="bt">Call or message us</div><div class="f"><span>What we sell</span><span>Hours</span><span>Find us</span></div></div>
+<div class="web" aria-hidden="true"><div class="barra"><i>●●●</i><span data-n></span></div><div class="foto"><img data-f src="fotos/otro.jpg" width="900" height="990" alt="" loading="lazy"><div class="tx"><div class="n" data-n data-g></div><div class="c">Now open in <span data-c></span></div><div class="bt">Call or message us</div></div></div><div class="f"><span>What we sell</span><span>Hours</span><span>Find us</span></div></div>
 <p id="prueba" hidden></p>
 </div>
 </main>
@@ -109,19 +114,44 @@ footer{background:var(--mist);color:var(--mute);font-size:14px;padding-block:28p
 </div></div></section>
 <section class="ej"><div class="wrap"><h2>See an example</h2><a href="luna-bakery/"><img src="luna-bakery/luna.jpg" width="1280" height="860" alt="Sample website for Luna Bakery, a made-up bakery in Mission, Texas"><span>Luna Bakery, a made-up business</span></a></div></section>
 <footer><div class="wrap"><p>RGV Success Project is an independent resource. 601 N Main St, McAllen, TX 78501. Questions? hello@rgvsuccessproject.com</p>
-<p><b>Your information:</b> we keep your answers to design your preview and write to you about it. To have them deleted, email us.</p></div></footer>
+<p><b>Your information:</b> we keep your answers to design your preview and write to you about it. To have them deleted, email us.</p>
+<p>Sample photos: Unsplash.</p></div></footer>
 <div class="stripe"></div>
 
 <script>
 {
-const ENDPOINT='', PRUEBA=true; // PRUEBA=false el día que se abra al público (y quitar noindex)
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwqkpeDfincg9XqM8yzXqyw6qitY8zIoQc5_dK3VYDVRT7iFjS1CONGm2zLXnSHx-X1Xg/exec', PRUEBA=true; // PRUEBA=false el día que se abra al público (y quitar noindex)
 const $=i=>document.getElementById(i),pon=(k,v)=>document.querySelectorAll(`[data-${k}]`).forEach(e=>e.textContent=v);
 const lee=i=>$(i).value.replace(/\s+/g,' ').trim();
 const q=new URLSearchParams(location.search),origen=(q.get('v')||'web').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)||'web';
 const t0=Date.now();
 $('aviso').hidden=$('prueba').hidden=!PRUEBA;$('prueba').textContent=ENDPOINT?'Test version: this sketch went to our team only.':'Test version: nothing was sent.';
-const pinta=()=>{pon('n',lee('negocio')||'Your business');pon('c',lee('ciudad')||'the Valley')};
-['negocio','ciudad'].forEach(i=>$(i).addEventListener('input',pinta));pinta();
+const TIPOS = [
+  ['otro', /\b(pets?|dogs?|puppy|puppies|mascotas?)\b|salon (de )?(eventos|fiestas)|event (venue|hall|center|plan)|party rental/],
+  ['casa', /construc|remodel|roof|plumb|plomer|electric|hvac|a\/c\b|air cond|aire acond|paint(er|ing)|pintor|contractor|concret|fenc|handyman|weld|soldad|floor|cabinet|carpint|carpent|drywall/],
+  ['auto', /\bauto(s|motive)?\b|\bcars?\b|\btires?\b|llanta|mechanic|mecanic|detailing|body shop|\boil change|transmission|\btaller\b|\btow(ing)?\b|\bgrua|brake|muffler|diesel|truck repair/],
+  ['pan', /bak(er|ing|ed)|bread|pan dulce|panader|\bconchas?\b|cake|pastel|cookie|gallet|donut|\bdonas?\b|dessert|postre|reposter|pastr/],
+  ['cafe', /coffee|\bcafe|espresso|latte|\btea\b|boba|matcha|smoothie|juice|jugo/],
+  ['comida', /taco|taquer|food|comida|restaurant|burger|hamburg|pizza|bbq|barbec|barbac|brisket|grill|kitchen|cocina|catering|wings|sushi|marisc|seafood|tamal|elote|burrito|torta|birria|snack|antojit|raspa/],
+  ['belleza', /\bnails?\b|u\u00f1as|lash|pesta\u00f1|brow|beauty|belleza|makeup|maquill|\bspa\b|facial|\bwax|estetica|cosmet|skin ?care/],
+  ['barber', /barber|fade|peluquer|hair|\bsalon\b/],
+  ['jardin', /lawn|landscap|garden|jardin|\btrees?\b|yard|irrigat|sprinkler|zacate|cesped|\bplants?\b|nursery|vivero|flower|flores|floris/],
+  ['tienda', /boutique|cloth|\bropa\b|shoe|zapat|jewel|joyer|gift|regalo|accessor|accesor|fashion|\bmoda\b|dress|vestid|apparel|shirt|\bstore\b|tienda|\bshop\b/]
+];
+function tipo_(vende, negocio) {
+  for (const s of [vende, negocio]) {
+    const t = String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '').normalize('NFC'), x = TIPOS.find(y => y[1].test(t));
+    if (x) return x[0];
+  }
+  return 'otro';
+}
+let foto='otro';
+const pinta=()=>{
+ const n=lee('negocio')||'Your business',t=tipo_(lee('vende'),lee('negocio'));pon('n',n);pon('c',lee('ciudad')||'the Valley');
+ document.querySelectorAll('[data-g]').forEach(e=>e.className='n'+(n.length>24?' l':n.length>12?' m':'')+(t==='auto'||t==='casa'?' r':''));
+ if(t!==foto){foto=t;const i=new Image();i.onload=()=>{if(foto===t)document.querySelectorAll('[data-f]').forEach(e=>{const x=e.cloneNode();x.src=i.src;e.replaceWith(x)})};i.src='fotos/'+t+'.jpg'}
+};
+['negocio','ciudad','vende'].forEach(i=>$(i).addEventListener('input',pinta));pinta();
 const reglas={negocio:v=>v?'':'Type your business name.',vende:v=>v?'':'Tell us what you sell, in one sentence.',nombre:v=>v?'':'Type your first name.',
  correo:v=>!v?'Type your email so we can send it.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Check your email. It should look like name@example.com.'};
 const revisa=i=>{const m=reglas[i](lee(i));$('e-'+i).textContent=m;$(i).setAttribute('aria-invalid',!!m);return !m};
