@@ -6,95 +6,214 @@
 <title>Luna Bakery</title>
 <meta name="description" content="A sample bakery website by RGV Success Project.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0c0705">
+<meta name="theme-color" content="#0a0810">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;600&display=swap">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'CSS'in window&&CSS.supports('height','100lvh'))document.documentElement.className='mov'</script>
 <style>
-:root{--noche:#0c0705;--azucar:#fff0d8;--rosa:#f9a9b9;--cacao:#2a110a}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+:root{--noche:#0b0709;--azucar:#fff0d8;--rosa:#f9a9b9;--cacao:#2a110a}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--noche);color:var(--azucar);font:18px/1.5 'Hanken Grotesk',Arial,sans-serif;overflow-x:clip}
-h1,h2,p,ul{margin:0}h1,h2,.g{font-family:Gloock,Georgia,serif;font-weight:400;letter-spacing:-.015em}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3,.g{font-family:Gloock,Georgia,serif;font-weight:400;letter-spacing:-.015em}
 a{color:inherit}img{display:block}
 .cta{display:inline-block;background:var(--azucar);color:var(--cacao);font-weight:600;font-size:18px;text-decoration:none;padding:17px 28px}
 .cta:hover{background:#fff}a:focus-visible{outline:3px solid var(--rosa);outline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2{font-size:clamp(46px,12vw,92px);line-height:.98}
 
+/* ---- portada: de noche a las 6 a.m. ---- */
 .h{position:relative;overflow:hidden}
 .e{position:relative;left:50%;width:190vw;aspect-ratio:3/2;transform:translateX(-56.6%);container-type:inline-size}
 .e img{position:absolute;inset:0;width:100%;height:100%}
-.e .t{z-index:2}
-.e::after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(#0c070500 66%,var(--noche) 97%)}
+.e .n0{display:none}.e .t{z-index:2}
+.e::after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(#0b070900 66%,var(--noche) 97%)}
 .e h1{position:absolute;z-index:1;left:56.6%;top:14.2%;transform:translateX(-50%);font-size:22cqw;line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.e h1 i{display:block;font-style:normal;animation:sube 1.5s cubic-bezier(.16,.84,.3,1) both}
-@keyframes sube{from{transform:translateY(42%);opacity:0}}
-.h nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-weight:600;font-size:16px}
+.e h1 i{display:block;font-style:normal;animation:sube 1.7s cubic-bezier(.16,.84,.3,1) both}
+@keyframes sube{from{transform:translateY(46%);opacity:0}}
+.h nav{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-weight:600;font-size:16px}
 .h nav span:last-child{display:flex;gap:22px}.h nav a{text-decoration:none;padding:8px 0}.h nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.x{position:relative;z-index:3;margin-top:-17vw;padding:0 20px 48px}
-.x .g{font-size:clamp(38px,10.4vw,60px);line-height:1.04;text-wrap:balance}
-.x p+p{margin-top:12px;font-size:19px}.x .cta{margin-top:24px}
+.x{position:relative;z-index:4;margin-top:-17vw;padding:0 20px 48px}
+.x .g{font-size:clamp(38px,10.4vw,60px);line-height:1.04}.x .g span{display:block}
+.x .s{margin-top:12px;font-size:19px}.x .cta{margin-top:22px}
+.hora,.baja,.abre,#az,.cortina{display:none}
 @media(min-width:760px) and (min-aspect-ratio:1/1){
-.h{height:100svh;min-height:620px;max-height:1180px}
+.h{height:100svh;min-height:620px}
 .e{position:absolute;top:34%;left:50%;width:max(100vw,150svh,930px);transform:translate(-50%,-34%)}
-.e::after{background:linear-gradient(75deg,#0c0705e6 4%,#0c070500 42%),linear-gradient(#0c070500 72%,#0c0705cc)}
+.e::after{background:linear-gradient(75deg,#0b0709e6 4%,#0b070900 42%),linear-gradient(#0b070900 72%,#0b0709cc)}
 .e h1{left:52%;top:6.6%;font-size:32.5cqw}
 .h nav{padding:22px max(3.4vw,24px)}
 .x{position:absolute;margin:0;left:0;bottom:0;padding:0 max(3.4vw,24px) max(5vh,30px)}
-.x .g{font-size:clamp(34px,3.5vw,58px);max-width:11em}.x .cta{margin-top:20px}
+.x .g{font-size:clamp(34px,3.5vw,58px)}.x .cta{margin-top:20px}
 }
 
-.m{background:var(--rosa);color:var(--cacao);display:grid}
-.m img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
-.m div{padding:52px 20px 60px}
-h2{font-size:clamp(46px,12vw,92px);line-height:.98}
+/* ---- menu ---- */
+.m{position:relative;background:var(--rosa);color:var(--cacao);display:grid}
+.visor{position:relative;overflow:hidden;aspect-ratio:1/1;background:var(--cacao)}
+.cam{position:absolute;inset:0;display:none}.cam:first-child{display:block}
+.cam img{width:100%;height:100%;object-fit:cover}
+.lista{padding:52px 20px 60px}
 .m ul{list-style:none;padding:0;margin-top:26px}
-.m li{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:15px 0;border-top:2px solid var(--cacao);font-size:17px}
-.m li b{font:400 27px/1.15 Gloock,Georgia,serif}.m li span{grid-column:1}
-.m li b:nth-child(2){grid-column:2;grid-row:1}
-@media(min-width:860px){.m{grid-template-columns:1fr 1fr}.m img{aspect-ratio:auto;max-height:1000px}.m div{padding:clamp(60px,8vw,130px) clamp(32px,6vw,110px);align-self:center}h2{font-size:clamp(60px,6.4vw,104px)}.m li b{font-size:31px}}
+.m li{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:16px 0;border-top:2px solid var(--cacao)}
+.m h3,.m .p{font:400 29px/1.12 Gloock,Georgia,serif;letter-spacing:-.01em}
+.m li span{grid-column:1/-1;font-size:18px}
+@media(min-width:860px){.m{grid-template-columns:1fr 1fr}.visor{aspect-ratio:auto}.lista{padding:clamp(60px,8vw,130px) clamp(32px,6vw,110px);align-self:center}h2{font-size:clamp(60px,6.4vw,104px)}}
 
-.v{display:grid}
+/* ---- visita ---- */
+.pin2{display:grid}
 .v img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;object-position:50% 12%}
-.v div{padding:52px 20px 64px}
-.v .g{font-size:clamp(27px,7vw,42px);line-height:1.2;margin-top:22px}
-.v p+p{margin-top:10px}.v .cta{margin-top:28px}
-@media(min-width:860px){.v{grid-template-columns:1fr 1fr}.v img{order:2;aspect-ratio:auto;max-height:960px}.v div{padding:clamp(60px,8vw,130px) max(3.4vw,24px);align-self:center}}
-footer{padding:26px max(3.4vw,20px) 34px;font-size:15px;color:#d9c3a8;border-top:1px solid #4a3227}
-#t{position:fixed;z-index:9;left:50%;bottom:22px;transform:translate(-50%,160%);width:max-content;max-width:calc(100vw - 32px);background:var(--rosa);color:var(--cacao);font-weight:600;padding:15px 20px;visibility:hidden;transition:transform .35s,visibility .35s}
+.v .tx{padding:52px 20px 64px}
+.v .g{font-size:clamp(27px,7vw,42px);line-height:1.2;margin-top:18px}
+.v .g+p{margin-top:8px}.v .cta{margin-top:26px}
+@media(min-width:860px){.pin2{grid-template-columns:1fr 1fr}.v img{order:2;aspect-ratio:auto;max-height:960px}.v .tx{padding:clamp(60px,8vw,130px) max(3.4vw,24px);align-self:center}}
+footer{position:relative;z-index:2;background:var(--noche);padding:26px max(3.4vw,20px) 34px;font-size:15px;color:#d9c3a8;border-top:1px solid #4a3227}
+.ya{display:none}
+.mov .ya{display:block;position:fixed;z-index:8;right:16px;bottom:16px;background:var(--cacao);color:var(--azucar);padding:15px 22px;transform:translateY(160%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s}
+.mov .ya:hover{background:#43200f}.mov .ya.si{transform:none;visibility:visible}
+#t{position:fixed;z-index:9;left:50%;bottom:22px;transform:translate(-50%,160%);width:max-content;max-width:calc(100vw - 32px);background:var(--rosa);color:var(--cacao);font-weight:600;padding:15px 20px;visibility:hidden;transition:transform .35s,visibility .35s;box-shadow:0 0 0 2px var(--cacao)}
 #t.si{transform:translate(-50%,0);visibility:visible}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ======== con movimiento ======== */
+.mov .h{height:330lvh;min-height:0;overflow:visible}
+.mov .pin{--d:0;--z:1;--f:1;--r:0px;--cx:50vw;--cy:50vh;position:sticky;top:0;height:100lvh;min-height:560px;overflow:hidden;background:var(--noche)}
+.mov .e{position:absolute;top:0;transform-origin:56.6% 61%;transform:translateX(-56.6%) scale(var(--z));will-change:transform}
+.mov .e .n0{display:block}.mov .e .d0{opacity:var(--d);will-change:opacity}
+.mov .e h1{color:var(--tinta,#e9ecff);translate:0 calc(var(--d)*-5%)}
+.mov .e::before{content:"";position:absolute;z-index:0;left:56.6%;top:27%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#8fa0ff38,#8fa0ff00);opacity:calc(1 - var(--d))}
+.mov #az{display:block;position:absolute;z-index:3;inset:0;width:100%;height:100%;pointer-events:none}
+.mov .h nav,.mov .x{opacity:var(--f)}
+.mov .x{position:absolute;margin:0;left:0;right:0;bottom:calc(100lvh - 100svh);padding-bottom:26px;translate:0 calc((1 - var(--f))*-34px)}
+.mov .hora{display:block;font:400 25px/1 Gloock,Georgia,serif;margin-bottom:12px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.mov .hora::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:10px;background:var(--foco,#cfd8ff);box-shadow:0 0 18px 3px var(--foco,#cfd8ff)}
+.mov .g1{opacity:calc(1 - var(--d)*.62)}.mov .g2{opacity:calc(.26 + var(--d)*.74)}
+.mov .baja{display:inline-flex;align-items:center;gap:9px;margin-left:18px;font-size:16px;font-weight:600;opacity:calc(1 - var(--d)*5)}
+.mov .baja::after{content:"";width:2px;height:26px;background:linear-gradient(var(--azucar) 50%,#fff0d833 50%) 0 0/100% 200%;animation:gota 1.6s infinite}
+@keyframes gota{from{background-position:0 100%}to{background-position:0 -100%}}
+.mov .abre{display:grid;place-items:center;position:absolute;z-index:6;inset:0;background:var(--rosa);color:var(--cacao);clip-path:circle(var(--r) at var(--cx) var(--cy));will-change:clip-path;font:400 clamp(58px,15.5vw,190px)/.95 Gloock,Georgia,serif;letter-spacing:-.02em;text-align:center}
+.mov .abre span{opacity:var(--b,0);transform:scale(calc(.72 + var(--a,0)*.28))}
+@media(min-width:760px) and (min-aspect-ratio:1/1){
+.mov .e{top:34%;transform-origin:56.6% 61%;transform:translate(-50%,-34%) scale(var(--z))}
+.mov .x{right:auto;padding-bottom:max(5svh,30px)}
+}
+.mov .m h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mov .visor{position:sticky;top:0;z-index:2;height:54svh;aspect-ratio:auto}
+.mov .cam{display:block;clip-path:circle(0% at 50% 56%);transition:clip-path 1.05s cubic-bezier(.72,0,.18,1)}
+.mov .cam.si,.mov .cam:first-child{clip-path:circle(150% at 50% 56%)}
+.mov .cam img{transform:scale(1.42);transition:transform 1.9s cubic-bezier(.17,.7,.2,1)}.mov .cam.si img{transform:scale(1.03)}
+.mov .lista{padding:0 20px}.mov .m ul{margin:0}
+.mov .m li{min-height:46svh;border:0;padding:0;align-content:center;opacity:.22;transition:opacity .5s}
+.mov .m li.si{opacity:1}
+.mov .m h3{font-size:clamp(46px,12.6vw,112px);line-height:.94;grid-column:1/-1;text-wrap:balance}
+.mov .m li span{grid-column:1;font-size:19px;margin-top:10px}.mov .m .p{font-size:34px;align-self:end;translate:0 60%;opacity:0;transition:translate .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.mov .m li.si .p{translate:0 0;opacity:1}
+@media(min-width:860px){
+.mov .visor{height:100lvh}.mov .lista{padding:12svh clamp(32px,5vw,90px);align-self:auto}
+.mov .m li{min-height:76svh}.mov .m h3{font-size:clamp(64px,7.4vw,140px)}.mov .m li span{font-size:21px}.mov .m .p{font-size:46px}
+}
+.mov .v{height:250lvh}
+.mov .pin2{--q:0;--w:0;position:sticky;top:0;height:100lvh;display:block;overflow:hidden}
+.mov .v img{position:absolute;inset:0;aspect-ratio:auto;max-height:none;transform:scale(calc(1.22 - var(--q)*.2));object-position:50% 20%}
+.mov .v .tx{position:absolute;left:0;right:0;bottom:calc(100lvh - 100svh);padding:120px 20px 30px;background:linear-gradient(#0b070900,#0b0709d9 34%,#0b0709)}
+.mov .v .tx>*{opacity:var(--w);translate:0 calc((1 - var(--w))*40px)}
+.mov .cortina{display:grid;place-content:center;justify-items:center;position:absolute;z-index:3;inset:0 0 -18px;background:var(--rosa);color:var(--cacao);transform:translateY(calc(var(--q)*-102%));will-change:transform;border-bottom:18px solid var(--cacao)}
+.mov .cortina::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#ffffff4d 0,#ffffff00 12px,#2a110a00 34px,#2a110a42 47px,#2a110a75 48px 50px)}
+.mov .cortina span{font:400 39vw/.8 Gloock,Georgia,serif;letter-spacing:-.03em}.mov .cortina b{font:400 clamp(26px,6.6vw,54px)/1.1 Gloock,Georgia,serif;margin-top:7vw}
+@media(min-width:860px){
+.mov .v img{left:auto;width:50%}.mov .v .tx{right:auto;top:0;bottom:0;width:50%;display:grid;align-content:center;justify-items:start;background:none;padding:0 max(3.4vw,24px)}
+.mov .cortina span{font-size:34vw}.mov .cortina b{margin-top:3vw}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="h">
-<div class="e">
-<img src="hero.webp" srcset="hero-s.webp 1500w,hero.webp 2400w" sizes="(min-width:760px) and (min-aspect-ratio:1/1) max(100vw,150vh),190vw" width="2400" height="1600" alt="Sugar-topped conchas cooling on a wooden rack" fetchpriority="high">
+<div class="pin" id="pin">
+<div class="e" id="e">
+<img class="n0" src="noche.webp" srcset="noche-s.webp 1500w,noche.webp 2400w" sizes="(min-width:760px) and (min-aspect-ratio:1/1) max(100vw,150vh),190vw" width="2400" height="1600" alt="">
+<img class="d0" src="hero.webp" srcset="hero-s.webp 1500w,hero.webp 2400w" sizes="(min-width:760px) and (min-aspect-ratio:1/1) max(100vw,150vh),190vw" width="2400" height="1600" alt="Sugar-topped conchas cooling on a wooden rack" fetchpriority="high">
 <h1><i>Luna<span class="sr"> Bakery</span></i></h1>
 <img class="t" src="hero-top.webp" srcset="hero-top-s.webp 1500w,hero-top.webp 2400w" sizes="(min-width:760px) and (min-aspect-ratio:1/1) max(100vw,150vh),190vw" width="2400" height="1600" alt="">
 </div>
+<canvas id="az" aria-hidden="true"></canvas>
 <nav aria-label="Main"><span>Luna Bakery</span><span><a href="#menu">Menu</a><a href="#visit">Visit</a></span></nav>
-<div class="x"><p class="g">Baked all night. Warm by 6&nbsp;a.m.</p><p>Pan dulce in Mission, Texas.</p><a class="cta" href="#visit" data-d="your WhatsApp">Order on WhatsApp</a></div>
+<div class="x"><p class="hora" id="hora" aria-hidden="true">9:00 p.m.</p><p class="g"><span class="g1">Baked all night.</span><span class="g2">Warm by 6&nbsp;a.m.</span></p><p class="s">Pan dulce in Mission, Texas.</p><a class="cta" href="#visit" data-d="your WhatsApp">Order on WhatsApp</a><span class="baja" aria-hidden="true">Scroll</span></div>
+<div class="abre" aria-hidden="true"><span>Tonight’s<br>bake</span></div>
+</div>
 </header>
 
 <section class="m" id="menu">
-<img src="concha.webp" width="1056" height="1584" alt="A chocolate concha with cinnamon, next to a clay cup of coffee" loading="lazy">
-<div><h2>Tonight’s bake</h2><ul>
-<li><b>Concha</b><b>$1.50</b><span>Vanilla, chocolate or strawberry</span></li>
-<li><b>Cuernito</b><b>$1.75</b><span>Butter, brushed with piloncillo</span></li>
-<li><b>Puerquito</b><b>$1.50</b><span>Ginger and molasses</span></li>
-<li><b>Empanada</b><b>$2</b><span>Pumpkin or pineapple</span></li>
-<li><b>Café de olla</b><b>$2.50</b><span>Cinnamon and orange peel</span></li>
+<div class="visor" id="visor">
+<div class="cam si"><img src="c1.webp" width="1000" height="990" alt="Vanilla concha with a sugar crust"></div>
+<div class="cam"><img src="c2.webp" width="1000" height="990" alt="Chocolate concha on a wooden plate"></div>
+<div class="cam"><img src="c3.webp" width="1000" height="990" alt="Café de olla in a clay cup"></div>
+<div class="cam"><img src="c4.webp" width="1000" height="990" alt="Conchas in a woven basket with a bright lid"></div>
+</div>
+<div class="lista"><h2>Tonight’s bake</h2><ul id="ul">
+<li class="si"><h3>Vanilla concha</h3><span>Sugar crust, soft inside</span><b class="p">$1.50</b></li>
+<li><h3>Chocolate concha</h3><span>Mexican chocolate and cinnamon</span><b class="p">$1.75</b></li>
+<li><h3>Café de olla</h3><span>In a clay cup, with piloncillo</span><b class="p">$2.50</b></li>
+<li><h3>The Sunday basket</h3><span>A dozen conchas, your mix</span><b class="p">$16</b></li>
 </ul></div>
 </section>
 
-<section class="v" id="visit">
-<img src="canasta.webp" width="935" height="1402" alt="A woven basket with a vanilla concha and a hand reaching for a chocolate one" loading="lazy">
-<div><h2>Come early</h2><p class="g">Tuesday to Sunday<br>6 a.m. to 2 p.m.</p><p>Or until we run out.</p><a class="cta" href="#visit" data-d="Google Maps with your address">Get directions</a></div>
-</section>
+<section class="v" id="visit"><div class="pin2" id="pin2">
+<img src="canasta.webp" width="935" height="1402" alt="A hand reaching for a chocolate concha next to a basket of pan dulce" loading="lazy">
+<div class="tx"><h2>Come early</h2><p class="g">Tuesday to Sunday<br>6 a.m. to 2 p.m.</p><p>Or until we run out.</p><a class="cta" href="#visit" data-d="Google Maps with your address">Get directions</a></div>
+<div class="cortina" aria-hidden="true"><span>Luna</span><b>Opens at 6 a.m.</b></div>
+</div></section>
 <footer>Sample website by RGV Success Project. Luna Bakery is a made-up business, and so are its prices. Photos: H&amp;CO and Allan Lainez, Unsplash.</footer>
+<a class="cta ya" id="ya" href="#visit" data-d="your WhatsApp">Order</a>
 <div id="t" role="status"></div>
 <script>
 {
-const t=document.getElementById('t');let r;
-document.querySelectorAll('[data-d]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();t.textContent='On your website, this opens '+a.dataset.d+'.';t.classList.add('si');clearTimeout(r);r=setTimeout(()=>t.classList.remove('si'),4200)}));
+const $=i=>document.getElementById(i),mov=document.documentElement.classList.contains('mov');
+const t=$('t');let reloj;
+document.querySelectorAll('[data-d]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();t.textContent='On your website, this opens '+a.dataset.d+'.';t.classList.add('si');clearTimeout(reloj);reloj=setTimeout(()=>t.classList.remove('si'),4200)}));
+if(mov){
+const pin=$('pin'),e=$('e'),h=pin.parentNode,pin2=$('pin2'),v=pin2.parentNode,hora=$('hora'),az=$('az'),c=az.getContext('2d'),li=[...$('ul').children],cam=[...$('visor').children];
+const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),paso=(x,a,b)=>{x=lim((x-a)/(b-a));return x*x*(3-2*x)};
+// orilla de arriba de la concha, en fraccion de la foto
+const borde=[[.331,.560],[.353,.505],[.375,.470],[.405,.441],[.438,.425],[.475,.416],[.52,.420],[.557,.418],[.594,.421],[.631,.437],[.668,.455],[.702,.470],[.728,.497],[.761,.545]];
+const alto=x=>{let i=1;while(i<borde.length-1&&borde[i][0]<x)i++;const[a,b]=[borde[i-1],borde[i]];return a[1]+(b[1]-a[1])*lim((x-a[0])/(b[0]-a[0]))};
+const mezcla=(a,b,k)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*k))+')';
+let W=0,H=0,G={},P=[],p=0,p2=0,q=0,activo=0,cuadro=0,antes=0,ultimo='';
+const mide=()=>{
+ W=pin.clientWidth;H=pin.clientHeight;const k=Math.min(2,devicePixelRatio||1);az.width=W*k;az.height=H*k;c.setTransform(k,0,0,k,0,0);
+ pin.style.setProperty('--z',1);const a=e.getBoundingClientRect(),b=pin.getBoundingClientRect();G={x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height};G.cx=G.x+G.w*.566;G.cy=G.y+G.h*.61;
+ pin.style.setProperty('--cx',G.cx+'px');pin.style.setProperty('--cy',G.cy+'px');G.R=Math.hypot(Math.max(G.cx,W-G.cx),Math.max(G.cy,H-G.cy))+8;
+ const n=W<760?80:130;if(P.length!==n)P=Array.from({length:n},()=>{const u=.345+Math.random()*.40;const x=Math.random(),fx=(x*W-G.x)/G.w,tope=fx>.33&&fx<.762?G.y+alto(fx)*G.h-14:G.y+.36*G.h;return{x,y:Math.random()**1.15*Math.min(tope,H*.62)/H,r:.7+Math.random()*1.5,s:Math.random()*6.3,v:.6+Math.random()*1.8,t:Math.random(),u,w:alto(u)+Math.random()**1.6*.12,o:Math.random()*30-15}});
+};
+const pinta=(z,ms)=>{
+ c.clearRect(0,0,W,H);const viva=1-paso(p,.6,.7);if(viva<=0)return;
+ for(const s of P){
+  const a=lim((p-.06-s.t*.3)/.2),X=G.cx+(G.x+s.u*G.w-G.cx)*z,Y=G.cy+(G.y+s.w*G.h-G.cy)*z;let x=s.x*W,y=s.y*H,r=s.r,al=.35+.65*Math.abs(Math.sin(ms/900*s.v+s.s));
+  if(a>0){const b=a*a;x+=(X-x)*(a*(2-a))+Math.sin(a*6+s.s)*s.o*(1-a);y+=(Y-y)*b;al=Math.max(al,.85*(1-a*.2));r*=1+a*.15;if(a>=1)al=.35+.6*Math.abs(Math.sin(ms/700*s.v+s.s))}
+  c.globalAlpha=al*viva;c.fillStyle=a>.55?'#fff4dd':'#dfe7ff';c.beginPath();c.arc(x,y,r,0,6.3);c.fill();
+  if(a>0&&a<1){c.globalAlpha*=.35;c.fillRect(x-r*.45,y-r*(4+10*a),r*.9,r*(4+10*a))}
+ }
+};
+const cuadra=ms=>{
+ cuadro=0;const dt=Math.min(50,ms-antes||16);antes=ms;
+ const a=h.getBoundingClientRect(),b=v.getBoundingClientRect(),A=lim(-a.top/(a.height-H)),B=lim(-b.top/(b.height-H)),s=1-Math.pow(.0009,dt/1000*1.15);
+ p+=(A-p)*s;q+=(B-q)*s;if(Math.abs(A-p)<.0004)p=A;if(Math.abs(B-q)<.0004)q=B;
+ if(a.bottom>0){
+  const d=paso(p,.05,.5),k=paso(p,.6,.98),z=1+d*.07+k*k*2.6,S=pin.style;
+  S.setProperty('--d',d.toFixed(4));S.setProperty('--z',z.toFixed(4));S.setProperty('--f',(1-paso(p,.58,.68)).toFixed(3));S.setProperty('--r',(paso(p,.66,.95)*G.R).toFixed(1)+'px');S.setProperty('--a',paso(p,.72,1).toFixed(3));S.setProperty('--b',paso(p,.77,.86).toFixed(3));S.setProperty('--tinta',mezcla([233,236,255],[255,240,216],d));S.setProperty('--foco',mezcla([207,216,255],[255,179,71],d));
+  const m=Math.round(d*540/5)*5+1260,hh=Math.floor(m/60)%24,tx=(hh%12||12)+':'+String(m%60).padStart(2,'0')+(hh<12?' a.m.':' p.m.');if(tx!==ultimo)hora.textContent=ultimo=tx;
+  pinta(z,ms);
+ }
+ if(b.top<H&&b.bottom>0){pin2.style.setProperty('--q',paso(q,.1,.72).toFixed(4));pin2.style.setProperty('--w',paso(q,.56,.8).toFixed(3))}
+ $('ya').classList.toggle('si',a.bottom<H*.5&&b.top>0);
+ const linea=innerWidth<860?innerHeight*.77:innerHeight*.5;let mejor=0,dist=1e9;li.forEach((l,i)=>{const r=l.getBoundingClientRect(),x=Math.abs((r.top+r.bottom)/2-linea);if(x<dist)dist=x,mejor=i});
+ if(mejor!==activo){activo=mejor;li.forEach((l,i)=>l.classList.toggle('si',i===mejor));cam.forEach((l,i)=>l.classList.toggle('si',i<=mejor))}
+ if(p!==A||q!==B||(a.bottom>0&&p<.7))pide();
+};
+const pide=()=>{if(!cuadro&&!document.hidden)cuadro=requestAnimationFrame(cuadra)};
+const ajusta=()=>{mide();pide()};
+addEventListener('scroll',pide,{passive:true});document.addEventListener('visibilitychange',()=>{antes=0;pide()});
+let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!==an||innerHeight>H){an=innerWidth;ajusta()}});addEventListener('orientationchange',()=>setTimeout(ajusta,300));
+document.querySelector('a[href="#visit"]').addEventListener('click',ev=>{ev.preventDefault();scrollTo({top:scrollY+v.getBoundingClientRect().bottom-innerHeight,behavior:'smooth'})});
+document.querySelector('a[href="#menu"]').addEventListener('click',ev=>{ev.preventDefault();scrollTo({top:scrollY+$('menu').getBoundingClientRect().top,behavior:'smooth'})});
+ajusta();addEventListener('load',ajusta);
+}
 }
 </script>
 </body>
