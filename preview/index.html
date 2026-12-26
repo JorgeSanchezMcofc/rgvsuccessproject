@@ -8,7 +8,7 @@
 <meta property="og:title" content="See your website before you pay for it">
 <meta property="og:description" content="Answer 3 quick questions and see a free preview of your business website.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFD000'/%3E%3Cpath d='M0 32L32 0v10L10 32z' fill='%23000'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Gloock&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fredoka:wght@600&family=Gloock&family=Oleo+Script:wght@700&family=Sora:wght@600&display=swap">
 <meta name="robots" content="noindex">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5PVTMJ2XBE"></script>
 <script>
@@ -52,17 +52,21 @@ button:hover{color:#fff}button:disabled{opacity:.6;cursor:wait}
 .nota{font-size:14px;color:var(--mute);margin-top:12px}
 .web{border:3px solid #000;border-radius:16px;overflow:hidden;background:#fff}
 .web .barra{background:#000;color:#fff;font-size:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;white-space:nowrap;overflow:hidden}
-.web .barra i{color:var(--sun);font-style:normal;letter-spacing:3px}
+.web .barra i{color:var(--col,#FFD000);font-style:normal;letter-spacing:3px}
 .web .barra span{overflow:hidden;text-overflow:ellipsis}
 .web .foto{position:relative;background:#0b0705;aspect-ratio:5/6;overflow:hidden}
-.web .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;animation:llega .5s both}
-@keyframes llega{from{opacity:0}}
+.web .foto img[data-f]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.web .foto img.llega{animation:llega .95s cubic-bezier(.7,0,.2,1) both}
+@keyframes llega{from{clip-path:circle(0 at 50% 62%);transform:scale(1.25)}to{clip-path:circle(150% at 50% 62%);transform:none}}
 .web .tx{position:absolute;inset:auto 0 0;padding:84px 20px 24px;color:#fff0d8;background:linear-gradient(#0b070500,#0b0705ad 32%,#0b0705f0 72%)}
 .web .n{font:400 clamp(44px,13vw,104px)/.94 Gloock,Georgia,serif;letter-spacing:-.025em;overflow-wrap:anywhere;text-wrap:balance}
 .web .n.m{font-size:clamp(38px,11vw,78px)}.web .n.l{font-size:clamp(30px,8.4vw,58px);line-height:1}
-.web .n.r{font-family:Archivo,Arial,sans-serif;font-weight:900;font-stretch:68%;letter-spacing:-.01em}
+.e-bold{font-family:Archivo,Arial,sans-serif!important;font-weight:900!important;font-stretch:68%!important;letter-spacing:-.01em!important}
+.e-friendly{font-family:Fredoka,Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.015em!important}
+.e-handmade{font-family:'Oleo Script',Georgia,serif!important;font-weight:700!important;letter-spacing:-.005em!important}
+.e-modern{font-family:Sora,Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.055em!important}
 .web .c{font-size:17px;margin-top:10px}
-.web .bt{display:table;margin-top:16px;background:var(--sun);color:#000;font-weight:800;padding:12px 20px}
+.web .bt{display:table;margin-top:16px;background:var(--col,#FFD000);color:var(--sob,#000);transition:background .3s,color .3s;font-weight:800;padding:12px 20px}
 @media(min-width:560px){.web .foto{aspect-ratio:15/11}.web .foto img{object-position:50% 80%}.web .foto img[src*=otro]{object-position:50% 26%}.web .foto img[src*=belleza]{object-position:50% 30%}.web .tx{padding:110px 32px 32px}}
 .web .f{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid #000;font-weight:700;font-size:15px;text-align:center}
 .web .f span{padding:12px 4px}.web .f span+span{border-left:3px solid #000}
@@ -85,18 +89,65 @@ button:hover{color:#fff}button:disabled{opacity:.6;cursor:wait}
 <div><label for="correo">Email</label><input id="correo" name="correo" type="email" inputmode="email" maxlength="120" autocomplete="email" aria-describedby="e-correo"><div class="e" id="e-correo" aria-live="polite"></div></div></fieldset>
 <div class="trampa" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <div><button id="b">Get my free preview</button><div class="e" id="e-envio" role="alert"></div>
+<p class="sigue"><b>Then, if you want:</b> add your logo, photos and colors. That part is optional.</p>
 <p class="nota">You're asking us to email you your preview and up to three follow-ups about it. Reply STOP anytime.</p></div>
 </form>
 </div>
 
 <style>
-#listo{padding-bottom:52px}#listo .web{margin-top:28px}#prueba{background:var(--sun);font-weight:700;padding:12px 14px;margin-top:22px}
+.sigue{font-size:16px;margin-top:14px}
+#listo{padding-bottom:52px}#prueba{background:var(--sun);font-weight:700;padding:12px 14px;margin-top:22px}
+.mas{margin-top:46px;border-top:6px solid #000;padding-top:30px}
+.op{display:inline-block;background:var(--sun);font-weight:800;font-size:16px;padding:6px 14px;margin-bottom:16px}
+#g{display:grid;gap:30px;margin-top:26px;padding:0}
+.vivo{position:sticky;top:8px;z-index:3;box-shadow:0 0 0 8px #fff}
+.vivo .foto{aspect-ratio:16/11!important}.vivo .foto img[data-f]{object-position:50% 74%}.vivo .foto img[src*="fotos/otro"]{object-position:50% 26%}.vivo .foto img[src*="fotos/belleza"]{object-position:50% 24%}.vivo .foto img[src^="data:"]{object-position:50% 45%}.vivo .tx{padding:64px 18px 16px!important}
+.vivo .n{font-size:clamp(36px,10.4vw,72px)!important}.vivo .n.m{font-size:clamp(30px,8.6vw,58px)!important}.vivo .n.l{font-size:clamp(25px,6.9vw,46px)!important}
+.vivo .c{font-size:16px;margin-top:7px}.vivo .bt{margin-top:11px;padding:9px 16px;font-size:16px}
+.vivo .lg{position:absolute;z-index:1;left:16px;top:14px;max-width:38%;max-height:29%;object-fit:contain;object-position:0 0}
+.vivo .barra u{margin-left:auto;text-decoration:none;font-weight:700;font-size:13px}
+.qs{display:grid;gap:40px}.q h3{font-size:27px;line-height:1.05;font-weight:900;font-stretch:75%;text-wrap:balance}.q>p{font-size:16px;color:var(--mute);margin-top:5px}
+.q>div{margin-top:14px}
+.q button,.arch label{width:auto;height:auto;min-height:48px;border:3px solid #000;background:#fff;color:#000;font:700 17px/1.2 Archivo,Arial,sans-serif;padding:11px 17px;margin:0;cursor:pointer}
+.q button:hover,.arch label:hover{background:var(--mist);color:#000}.q button[aria-pressed=true]{background:#000;color:var(--sun)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.letras{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.q .letras button{padding:14px 12px 11px;text-align:left;overflow:hidden}.letras span{display:block;font-size:29px;line-height:1.08;white-space:nowrap}.letras small{display:block;font:600 14px Archivo,Arial,sans-serif;margin-top:7px}
+.colores{display:flex;flex-wrap:wrap;gap:13px;padding:4px}
+.q .colores button{width:50px;min-height:50px;padding:0;border-radius:50%;background:var(--x)}.q .colores button[aria-pressed=true]{box-shadow:0 0 0 4px #fff,0 0 0 8px #000;background:var(--x)}
+.propio{display:flex!important;align-items:center;gap:10px;margin:0;font-size:16px}.propio input{width:56px;height:50px;padding:3px;cursor:pointer}
+.arch{display:flex;flex-wrap:wrap;gap:9px}.arch input{position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0}.arch input:focus-visible+label{outline:4px solid var(--sun);outline-offset:2px}
+.mini{display:flex;flex-wrap:wrap;gap:10px}.mini:empty{display:none}.mini div{position:relative;width:78px;height:78px;border:3px solid #000;background:#ddd}.mini img{display:block;width:100%;height:100%;object-fit:cover}.mini .es-logo img{object-fit:contain;padding:4px}
+.q .mini button{position:absolute;right:-9px;top:-9px;width:32px;min-height:32px;padding:0;border-radius:50%;background:#000;color:#fff;font-size:18px;line-height:1}
+textarea{width:100%;border:3px solid #000;border-radius:0;padding:12px 14px;font:500 18px/1.4 Archivo,Arial,sans-serif;background:#fff;color:#000;resize:vertical;display:block}textarea:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.q label.t{margin-top:14px}
+#gracias{background:var(--sun);padding:28px 22px;margin-top:26px}#gracias p{margin-top:10px;font-weight:500}
+@media(min-width:560px){.letras{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.wrap.amplia{max-width:1120px}#g{grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}.letras{grid-template-columns:1fr 1fr}.vivo{top:26px}.vivo .foto{aspect-ratio:10/9!important}.vivo .tx{padding:110px 30px 30px!important}}
 </style>
 <div id="listo" hidden tabindex="-1">
-<h1>Check your inbox, <span data-p></span>.</h1>
-<p class="lead">Your first sketch is on its way to <b data-e></b>. If you don't see it in a few minutes, look in spam. Your real preview is ready in 2 to 3 business days.</p>
-<div class="web" aria-hidden="true"><div class="barra"><i>●●●</i><span data-n></span></div><div class="foto"><img data-f src="fotos/otro.jpg" width="900" height="990" alt="" loading="lazy"><div class="tx"><div class="n" data-n data-g></div><div class="c">Now open in <span data-c></span></div><div class="bt">Call or message us</div></div></div><div class="f"><span>What we sell</span><span>Hours</span><span>Find us</span></div></div>
+<h1 id="lt">Check your inbox, <span data-p></span>.</h1>
+<p class="lead" id="ll">Your first sketch is on its way to <b data-e></b>. If you don't see it in a few minutes, look in spam. Your real preview is ready in 2 to 3 business days.</p>
 <p id="prueba" hidden></p>
+<section class="mas" id="mas" aria-labelledby="mt">
+<span class="op">Optional</span>
+<h2 id="mt">Make it look like you</h2>
+<p class="lead" id="ml">You're all set. Your preview is coming either way. Want a better one? Tell us a little more, and skip anything you like.</p>
+<form id="g" novalidate>
+<div class="web vivo" id="vivo" aria-hidden="true"><div class="barra"><i>●●●</i><span data-n></span><u id="dos" hidden>EN | ES</u></div><div class="foto"><img data-f src="fotos/otro.jpg" width="900" height="990" alt=""><img class="lg" id="lg" alt="" hidden><div class="tx"><div class="n" data-n data-g></div><div class="c"><span data-ab>Now open in</span> <span data-c></span></div><div class="bt" data-bt>Call or message us</div></div></div></div>
+<div class="qs">
+<div class="q"><h3 id="q1">Which lettering feels like you?</h3><div class="letras" role="group" aria-labelledby="q1" data-k="estilo"><button type="button" data-v="classic"><span class="n0" style="font-family:Gloock,Georgia,serif"></span><small>Classic</small></button><button type="button" data-v="bold"><span class="n0 e-bold"></span><small>Bold</small></button><button type="button" data-v="friendly"><span class="n0 e-friendly"></span><small>Friendly</small></button><button type="button" data-v="handmade"><span class="n0 e-handmade"></span><small>Handmade</small></button><button type="button" data-v="modern"><span class="n0 e-modern"></span><small>Modern</small></button></div></div>
+<div class="q"><h3 id="q2">Pick your color</h3><p>If you already have brand colors, use yours.</p><div class="colores" role="group" aria-labelledby="q2" id="colores"></div><div><label class="propio" for="propio"><input type="color" id="propio" value="#0a7d5a">My own color</label></div></div>
+<div class="q"><h3>Got a logo? Your own photos?</h3><p>Phone photos work great. The first one goes on the big screen.</p><div class="arch"><input type="file" id="a-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><label for="a-logo">Add my logo</label><input type="file" id="a-fotos" accept="image/png,image/jpeg,image/webp" multiple><label for="a-fotos">Add up to 4 photos</label></div><div class="mini" id="mini"></div><div class="e" id="e-arch" role="alert"></div></div>
+<div class="q"><h3 id="q4">What should people do first?</h3><div class="chips" role="group" aria-labelledby="q4" data-k="accion"><button type="button" data-v="call">Call</button><button type="button" data-v="whatsapp">WhatsApp</button><button type="button" data-v="order">Order online</button><button type="button" data-v="book">Book a time</button><button type="button" data-v="quote">Ask for a quote</button><button type="button" data-v="visit">Visit</button></div></div>
+<div class="q"><h3 id="q5">What makes you different?</h3><p>Why do people pick you? This goes in your headline.</p><div><textarea id="diferente" rows="3" maxlength="500" aria-labelledby="q5" placeholder="My grandmother's recipe, baked fresh every night"></textarea></div></div>
+<div class="q"><h3>Where can people find you?</h3><label class="t" for="ligas">Instagram, Facebook or Google link</label><input id="ligas" maxlength="300" inputmode="url" autocapitalize="off" placeholder="@yourbusiness"><label class="t" for="contacto">Phone, address and hours</label><textarea id="contacto" rows="3" maxlength="400"></textarea></div>
+<div class="q"><h3 id="q7">English, Spanish or both?</h3><div class="chips" role="group" aria-labelledby="q7" data-k="idioma"><button type="button" data-v="en">English</button><button type="button" data-v="es">Spanish</button><button type="button" data-v="both">Both</button></div></div>
+<div><button id="bg">Add this to my preview</button><div class="e" id="e-mas" role="alert"></div><p class="nota">No time? Close this page. Your preview is still coming. Send only photos that are yours to use.</p></div>
+</div>
+</form>
+<div id="gracias" hidden tabindex="-1"><h2>Got it. This goes straight into your preview.</h2><p>We'll email you the link in 2 to 3 business days. Thought of something else? Just reply to our email.</p></div>
+</section>
 </div>
 </main>
 
@@ -112,9 +163,9 @@ footer{background:var(--mist);color:var(--mute);font-size:14px;padding-block:28p
 <div><h3>In 2 to 3 business days</h3><p>You get a link to your real preview. It stays up for 3 days.</p></div>
 <div><h3>Then you decide</h3><p>Love it? Websites start at $500, one time. Not for you? You don't owe us anything.</p></div>
 </div></div></section>
-<section class="ej"><div class="wrap"><h2>See an example</h2><a href="luna-bakery/"><img src="luna-bakery/luna.jpg" width="1280" height="860" alt="Sample website for Luna Bakery, a made-up bakery in Mission, Texas"><span>Luna Bakery, a made-up business</span></a></div></section>
+<section class="ej"><div class="wrap"><h2>See an example</h2><a href="luna-bakery/"><img src="luna-bakery/luna.jpg" width="1280" height="860" alt="Sample website for Luna Bakery, a made-up bakery in Mission, Texas"><span>Luna Bakery, a made-up business. Open it and scroll.</span></a></div></section>
 <footer><div class="wrap"><p>RGV Success Project is an independent resource. 601 N Main St, McAllen, TX 78501. Questions? hello@rgvsuccessproject.com</p>
-<p><b>Your information:</b> we keep your answers to design your preview and write to you about it. To have them deleted, email us.</p>
+<p><b>Your information:</b> we keep your answers, logo and photos to design your preview and write to you about it. To have them deleted, email us.</p>
 <p>Sample photos: Unsplash.</p></div></footer>
 <div class="stripe"></div>
 
@@ -145,13 +196,50 @@ function tipo_(vende, negocio) {
   }
   return 'otro';
 }
-let foto='otro';
+const ID=/^[a-f0-9]{16}$/.test(q.get('m')||'')?q.get('m'):[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const mas={estilo:'',color:'',accion:'',idioma:''},arch={logo:'',fotos:[]};let foto='otro',fijo='';
+const BOTON={'':['Call or message us','Llama o escríbenos'],call:['Call us','Llámanos'],whatsapp:['Message us on WhatsApp','Escríbenos por WhatsApp'],order:['Order online','Ordena en línea'],book:['Book a time','Haz tu cita'],quote:['Get a free quote','Pide tu cotización'],visit:['Visit us','Visítanos']};
+const claro=h=>{const[a,b,c]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return a*.299+b*.587+c*.114>150};
+const wipe=(e,src)=>{const x=e.cloneNode();x.src=src;x.classList.add('llega');e.removeAttribute('data-f');e.after(x);setTimeout(()=>e.remove(),1000)};
+let turno=0;const cambia=(en,src)=>{const mio=++turno,i=new Image();i.onload=()=>{if(mio===turno)en.forEach(s=>document.querySelectorAll(s+' [data-f]').forEach(e=>wipe(e,src)))};i.src=src};
 const pinta=()=>{
- const n=lee('negocio')||'Your business',t=tipo_(lee('vende'),lee('negocio'));pon('n',n);pon('c',lee('ciudad')||'the Valley');
- document.querySelectorAll('[data-g]').forEach(e=>e.className='n'+(n.length>24?' l':n.length>12?' m':'')+(t==='auto'||t==='casa'?' r':''));
- if(t!==foto){foto=t;const i=new Image();i.onload=()=>{if(foto===t)document.querySelectorAll('[data-f]').forEach(e=>{const x=e.cloneNode();x.src=i.src;e.replaceWith(x)})};i.src='fotos/'+t+'.jpg'}
+ const n=lee('negocio')||'Your business',t=fijo||tipo_(lee('vende'),lee('negocio')),es=mas.idioma==='es',ciudad=lee('ciudad');
+ pon('n',n);pon('c',ciudad||(es?'el Valle':'the Valley'));pon('ab',es?'Ya abrimos en':'Now open in');pon('bt',BOTON[mas.accion][es?1:0]);$('dos').hidden=mas.idioma!=='both';
+ const base=t==='auto'||t==='casa'?'bold':'classic',largo=n.length>24?' l':n.length>12?' m':'';
+ document.querySelectorAll('[data-g]').forEach(e=>e.className='n'+largo+' e-'+(e.closest('#vivo')&&mas.estilo||base));
+ const corto=n.length>11?n.split(' ').reduce((a,b,i,L)=>a.fin||(a+' '+b).length>11?Object.assign(new String(a),{fin:1}):a+' '+b).toString().replace(/\s(el|la|los|las|de|del|the|and|y|&)$/i,'').slice(0,12):n;
+ document.querySelectorAll('.n0').forEach(e=>e.textContent=corto);
+ if(t!==foto){foto=t;cambia(arch.fotos.length?['#pide']:['#pide','#vivo'],'fotos/'+t+'.jpg')}
 };
-['negocio','ciudad','vende'].forEach(i=>$(i).addEventListener('input',pinta));pinta();
+['negocio','ciudad','vende'].forEach(i=>$(i).addEventListener('input',pinta));
+// ---- preguntas opcionales
+const ponColor=(h,b)=>{mas.color=h;$('vivo').style.setProperty('--col',h);$('vivo').style.setProperty('--sob',claro(h)?'#000':'#fff');$('colores').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+[['#ffd000','Yellow'],['#e4572e','Orange'],['#c81d3b','Red'],['#f58fb0','Pink'],['#7b3fe4','Purple'],['#1f63e0','Blue'],['#0a8f6a','Green'],['#fff0d8','Cream']].forEach(([h,n])=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--x',h);b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',false);b.onclick=()=>ponColor(h,b);$('colores').append(b)});
+$('propio').addEventListener('input',e=>ponColor(e.target.value));
+document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',false);b.onclick=()=>{const k=g.dataset.k,v=mas[k]===b.dataset.v?'':b.dataset.v;mas[k]=v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));pinta()}}));
+const abre=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
+const achica=async(f,max,png)=>{const i=await abre(f),w=i.naturalWidth||max,h=i.naturalHeight||max,k=Math.min(png&&f.type==='image/svg+xml'?9:1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);let d=c.toDataURL(png?'image/png':'image/jpeg',.82);if(d.length>3e6)d=c.toDataURL('image/jpeg',.7);return d};
+const minis=()=>{
+ const m=$('mini');m.textContent='';const uno=(src,quita,logo)=>{const d=document.createElement('div'),i=document.createElement('img'),b=document.createElement('button');i.src=src;i.alt=logo?'Your logo':'Your photo';if(logo)d.className='es-logo';b.type='button';b.textContent='×';b.setAttribute('aria-label',logo?'Remove logo':'Remove photo');b.onclick=quita;d.append(i,b);m.append(d)};
+ if(arch.logo)uno(arch.logo,()=>{arch.logo='';minis()},1);arch.fotos.forEach((f,i)=>uno(f,()=>{arch.fotos.splice(i,1);minis();if(!i)cambia(['#vivo'],arch.fotos[0]||'fotos/'+foto+'.jpg')}));
+ $('lg').hidden=!arch.logo;if(arch.logo)$('lg').src=arch.logo;
+};
+const falla="We couldn't open that file. Try a JPG or PNG.";
+$('a-logo').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';$('e-arch').textContent='';if(!f)return;try{arch.logo=await achica(f,700,f.type!=='image/jpeg');minis()}catch{$('e-arch').textContent=falla}});
+$('a-fotos').addEventListener('change',async e=>{const L=[...e.target.files],antes=arch.fotos.length;e.target.value='';$('e-arch').textContent=L.length+antes>4?'We kept the first 4 photos.':'';for(const f of L.slice(0,4-antes)){try{arch.fotos.push(await achica(f,1600))}catch{$('e-arch').textContent=falla}}minis();if(!antes&&arch.fotos.length)cambia(['#vivo'],arch.fotos[0])});
+$('g').addEventListener('submit',async ev=>{
+ ev.preventDefault();$('e-mas').textContent='';const d=new URLSearchParams({paso:'2',id:ID,website:$('website').value});let algo=0;
+ for(const k in mas)if(mas[k]){d.set(k,mas[k]);algo++}['diferente','ligas','contacto'].forEach(k=>{if(lee(k)){d.set(k,$(k).value.trim());algo++}});
+ if(arch.logo){d.set('logo',arch.logo);algo++}arch.fotos.forEach((f,i)=>{d.set('foto'+(i+1),f);algo++});
+ if(!algo){$('e-mas').textContent='Pick or write at least one thing, or just close this page. Your preview is coming either way.';return}
+ const b=$('bg');b.disabled=true;b.textContent=arch.fotos.length||arch.logo?'Sending your photos...':'Sending...';
+ try{if(ENDPOINT)await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:d});if(window.gtag&&!PRUEBA)gtag('event','preview_details',{method:origen});$('g').hidden=$('ml').hidden=$('mt').hidden=true;document.querySelector('.op').hidden=true;$('gracias').hidden=false;$('gracias').focus()}
+ catch{$('e-mas').textContent="That didn't go through. Try again, or email your photos to hello@rgvsuccessproject.com."}
+ b.disabled=false;b.textContent='Add this to my preview';
+});
+const muestraMas=()=>{pinta();$('pide').hidden=true;$('listo').hidden=false;document.querySelector('main').classList.add('amplia')};
+if(q.get('m')===ID){let h=[];try{h=decodeURIComponent(location.hash.slice(1)).split('|')}catch{}$('negocio').value=(h[0]||'').slice(0,60);$('ciudad').value=(h[1]||'').slice(0,40);fijo=TIPOS.some(x=>x[0]===h[2])?h[2]:'';$('lt').hidden=$('ll').hidden=$('prueba').hidden=true;$('mas').style.cssText='margin-top:26px;border:0;padding:0';$('ml').textContent='Your preview is coming either way. Want a better one? Tell us a little more, and skip anything you like.';muestraMas()}
+pinta();
 const reglas={negocio:v=>v?'':'Type your business name.',vende:v=>v?'':'Tell us what you sell, in one sentence.',nombre:v=>v?'':'Type your first name.',
  correo:v=>!v?'Type your email so we can send it.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Check your email. It should look like name@example.com.'};
 const revisa=i=>{const m=reglas[i](lee(i));$('e-'+i).textContent=m;$(i).setAttribute('aria-invalid',!!m);return !m};
@@ -159,13 +247,13 @@ Object.keys(reglas).forEach(i=>$(i).addEventListener('input',()=>{if($('e-'+i).t
 $('f').addEventListener('submit',async ev=>{
  ev.preventDefault();$('e-envio').textContent='';
  const mal=Object.keys(reglas).filter(i=>!revisa(i));if(mal.length){$(mal[0]).focus();return}
- const d=new URLSearchParams({origen,segundos:Math.round((Date.now()-t0)/1000),website:$('website').value});
+ const d=new URLSearchParams({id:ID,origen,segundos:Math.round((Date.now()-t0)/1000),website:$('website').value});
  ['negocio','ciudad','vende','nombre','correo'].forEach(i=>d.set(i,lee(i)));
  const b=$('b');b.disabled=true;b.textContent='Sending...';
  try{
   if(ENDPOINT)await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:d});
   if(window.gtag&&!PRUEBA)gtag('event','generate_lead',{method:origen});
-  pinta();pon('p',lee('nombre'));pon('e',lee('correo'));$('pide').hidden=true;$('listo').hidden=false;$('listo').focus();scrollTo(0,0);
+  pon('p',lee('nombre'));pon('e',lee('correo'));muestraMas();$('listo').focus();scrollTo(0,0);
  }catch{$('e-envio').textContent="That didn't go through. Try again, or email us at hello@rgvsuccessproject.com."}
  b.disabled=false;b.textContent='Get my free preview';
 });
